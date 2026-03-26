@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package file;
+
+// IMPORTANT LINE (fixes your error)
+option go_package = "proto/file;file";
+service FileService {
+  rpc SendFileInfo (FileRequest) returns (FileResponse);
+}
+
+message FileRequest {
+  string file_name = 1;
+  string file_path = 2;
+}
+
+message FileResponse {
+  string status = 1;
+  int64 file_size = 2;
+}
